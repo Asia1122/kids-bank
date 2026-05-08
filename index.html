@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리 가족 은행 🏦</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue-card: #BDE3F8;
+            --blue-dark: #5AABDF;
+            --pink-card: #FAD0DC;
+            --pink-dark: #F07BAA;
+            --yellow: #FFE000;
+            --yellow-dark: #F5C800;
+            --bg: #1A1A2E;
+            --panel-bg: #16213E;
+            --surface: #0F3460;
+            --text-light: #E0E0E0;
+            --text-muted: #9090A0;
+            --green: #4CAF50;
+            --red: #F44336;
+            --white: #ffffff;
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nanum Gothic', sans-serif;
+            background: var(--bg);
+            background-image:
+                radial-gradient(ellipse at 20% 20%, rgba(90,171,223,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(240,123,170,0.12) 0%, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px 60px;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .app-header h1 {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 26px;
+            color: var(--yellow);
+            letter-spacing: 2px;
+            text-shadow: 0 2px 12px rgba(255,224,0,0.3);
+        }
+        .app-header p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        /* ── 카드 ── */
+        .card {
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 130px; height: 130px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.18);
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.35); }
+        .card.blue { background: linear-gradient(135deg, var(--blue-card) 0%, #a0d4f0 100%); }
+        .card.pink { background: linear-gradient(135deg, var(--pink-card) 0%, #f5b8cc 100%); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .account-name {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 800;
+            color: #333;
+            gap: 10px;
+        }
+        .profile-emoji {
+            width: 34px; height: 34px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .card-badge {
+            font-size: 11px;
+            background: rgba(255,255,255,0.5);
+            padding: 3px 10px;
+            border-radius: 20px;
+            color: #555;
+            font-weight: 700;
+        }
+
+        .balance {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 30px;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .card-btn {
+            background: rgba(255,255,255,0.45);
+            border: none;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            color: #333;
+            transition: background 0.15s;
+        }
+        .card-btn:hover { background: rgba(255,255,255,0.75); }
+
+        .safebox-area {
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #444;
+        }
+        .safebox-label { display: flex; align-items: center; gap: 6px; }
+
+        /* ── 컨트롤 패널 ── */
+        .control-panel {
+            background: var(--panel-bg);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 16px;
+            display: none;
+            border: 1px solid rgba(255,255,255,0.07);
+            box-shadow: var(--shadow);
+        }
+        .panel-title {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 18px;
+            color: var(--yellow);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group { margin-bottom: 12px; }
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.06);
+            color: var(--white);
+            font-size: 14px;
+            font-family: 'Nanum Gothic', sans-serif;
+            transition: border-color 0.2s;
+        }
+        .input-group input::placeholder { color: var(--text-muted); }
+        .input-group input:focus { outline: none; border-color: var(--yellow); }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .action-btn {
+            padding: 11px 8px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: 'Nanum Gothic', sans-serif;
+            transition: filter 0.15s, transform 0.1s;
+        }
+        .action-btn:hover { filter: brightness(1.1); }
+        .action-btn:active { transform: scale(0.97); }
+        .btn-deposit  { background: var(--yellow); color: #222; }
+        .btn-withdraw { background: #E8E8E8; color: #222; }
+        .btn-safe-in  { background: var(--surface); color: var(--blue-card); border: 1px solid var(--blue-dark); }
+        .btn-safe-out { background: var(--surface); color: var(--pink-dark); border: 1px solid var(--pink-dark); }
+        .btn-interest {
+            grid-column: 1 / -1;
+            background: linear-gradient(90deg, #2e7d32, #4CAF50);
+            color: white;
+            font-size: 13px;
+        }
+
+        /* ── 내역 ── */
+        .history-section { margin-top: 20px; }
+        .history-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .history-list {
+            list-style: none;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        .history-list::-webkit-scrollbar { width: 4px; }
+        .history-list::-webkit-scrollbar-track { background: transparent; }
+        .history-list::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 4px; }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+        .history-left .memo { color: var(--text-light); font-weight: 700; display: block; }
+        .history-left .date { color: var(--text-muted); font-size: 11px; }
+        .history-right { font-weight: 800; white-space: nowrap; margin-left: 10px; }
+        .history-right.plus { color: #64B5F6; }
+        .history-right.minus { color: #EF9A9A; }
+
+        /* ── 로딩 ── */
+        .loading-overlay {
+            position: fixed; inset: 0;
+            background: var(--bg);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 999;
+            transition: opacity 0.4s;
+        }
+        .loading-spinner {
+            width: 44px; height: 44px;
+            border: 4px solid rgba(255,224,0,0.2);
+            border-top-color: var(--yellow);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text { color: var(--text-muted); font-size: 14px; }
+
+        /* ── 토스트 ── */
+        .toast {
+            position: fixed;
+            bottom: 30px; left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #2a2a4a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+            z-index: 100;
+            white-space: nowrap;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { border-color: var(--green); color: #a5d6a7; }
+        .toast.error { border-color: var(--red); color: #ef9a9a; }
+    </style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loading">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">데이터 불러오는 중...</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="app-header">
+    <h1>🏦 우리 가족 은행</h1>
+    <p>경제 교육용 가상 통장</p>
+</div>
+
+<div class="app-container">
+
+    <!-- 시아 카드 -->
+    <div class="card blue" onclick="openControl('sia')">
+        <div class="card-header">
+            <div class="account-name">
+                <div class="profile-emoji">🌸</div>
+                시아통장
+            </div>
+            <span class="card-badge">입출금</span>
+        </div>
+        <div class="balance" id="sia-balance">—</div>
+        <div class="card-actions">
+            <button class="card-btn" onclick="event.stopPropagation(); openControl('sia')">관리하기</button>
+        </div>
+        <div class="safebox-area">
+            <span class="safebox-label">🔒 세이프박스</span>
+            <span id="sia-safebox">—</span>
+        </div>
+    </div>
+
+    <!-- 리아 카드 -->
+    <div class="card pink" onclick="openControl('lia')">
+        <div class="card-header">
+            <div class="account-name">
+                <div class="profile-emoji">🌼</div>
+                리아통장
+            </div>
+            <span class="card-badge">입출금</span>
+        </div>
+        <div class="balance" id="lia-balance">—</div>
+        <div class="card-actions">
+            <button class="card-btn" onclick="event.stopPropagation(); openControl('lia')">관리하기</button>
+        </div>
+        <div class="safebox-area">
+            <span class="safebox-label">🔒 세이프박스</span>
+            <span id="lia-safebox">—</span>
+        </div>
+    </div>
+
+    <!-- 컨트롤 패널 -->
+    <div class="control-panel" id="control-panel">
+        <div class="panel-title" id="panel-title">💳 통장 관리</div>
+
+        <div class="input-group">
+            <label>💰 금액 (원)</label>
+            <input type="number" id="amount-input" placeholder="금액을 입력하세요">
+        </div>
+        <div class="input-group">
+            <label>📝 메모</label>
+            <input type="text" id="memo-input" placeholder="예: 용돈, 저금, 책 구매...">
+        </div>
+
+        <div class="action-grid">
+            <button class="action-btn btn-deposit"  onclick="handleTransaction('deposit')">⬇ 입금</button>
+            <button class="action-btn btn-withdraw" onclick="handleTransaction('withdraw')">⬆ 출금</button>
+            <button class="action-btn btn-safe-in"  onclick="handleSafebox('in')">🔒 세이프박스 넣기</button>
+            <button class="action-btn btn-safe-out" onclick="handleSafebox('out')">🔓 세이프박스 빼기</button>
+            <button class="action-btn btn-interest"  onclick="payInterest()">🎁 이번 달 이자 받기 (연 2%)</button>
+        </div>
+
+        <div class="history-section">
+            <div class="history-title">최근 거래 내역</div>
+            <ul class="history-list" id="history-list">
+                <li style="color:var(--text-muted); font-size:13px; padding:10px 0;">내역이 없습니다.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<!-- Firebase v9 compat (CDN) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// ── Firebase 초기화 ──
+const firebaseConfig = {
+    apiKey: "AIzaSyDLLaQ25HXRvtpWcfMg3MMRzkDCstUcCOU",
+    authDomain: "kids-bank-aa14a.firebaseapp.com",
+    projectId: "kids-bank-aa14a",
+    storageBucket: "kids-bank-aa14a.firebasestorage.app",
+    messagingSenderId: "889475130315",
+    appId: "1:889475130315:web:c811dcb70c5cf1261e4c4e"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// ── 상태 ──
+let currentAccount = null;
+const ACCOUNTS = {
+    sia: { label: '시아통장', emoji: '🌸' },
+    lia: { label: '리아통장', emoji: '🌼' }
+};
+
+// ── 유틸 ──
+function formatMoney(num) {
+    return Number(num).toLocaleString('ko-KR') + '원';
+}
+
+function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    setTimeout(() => { t.className = 'toast ' + type; }, 2500);
+}
+
+function today() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+// ── 초기 데이터 보장 ──
+async function ensureAccount(id) {
+    const ref = db.collection('accounts').doc(id);
+    const snap = await ref.get();
+    if (!snap.exists) {
+        const defaults = {
+            sia: { balance: 9281, safebox: 3381643 },
+            lia: { balance: 3701, safebox: 3188268 }
+        };
+        await ref.set(defaults[id] || { balance: 0, safebox: 0 });
+    }
+}
+
+// ── UI 업데이트 ──
+async function loadAndRender() {
+    await Promise.all([ensureAccount('sia'), ensureAccount('lia')]);
+
+    for (const id of ['sia', 'lia']) {
+        const snap = await db.collection('accounts').doc(id).get();
+        const data = snap.data();
+        document.getElementById(`${id}-balance`).textContent = formatMoney(data.balance);
+        document.getElementById(`${id}-safebox`).textContent = formatMoney(data.safebox);
+    }
+
+    document.getElementById('loading').style.opacity = '0';
+    setTimeout(() => document.getElementById('loading').style.display = 'none', 400);
+}
+
+// ── 패널 열기 ──
+async function openControl(accId) {
+    currentAccount = accId;
+    const panel = document.getElementById('control-panel');
+    panel.style.display = 'block';
+    document.getElementById('panel-title').textContent = `💳 ${ACCOUNTS[accId].label} 관리`;
+    document.getElementById('amount-input').value = '';
+    document.getElementById('memo-input').value = '';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    await renderHistory();
+}
+
+// ── 내역 렌더링 ──
+async function renderHistory() {
+    const list = document.getElementById('history-list');
+    list.innerHTML = '';
+
+    const snap = await db.collection('accounts').doc(currentAccount)
+        .collection('history')
+        .orderBy('ts', 'desc')
+        .limit(20)
+        .get();
+
+    if (snap.empty) {
+        list.innerHTML = '<li style="color:var(--text-muted); font-size:13px; padding:10px 0;">내역이 없습니다.</li>';
+        return;
+    }
+
+    snap.forEach(doc => {
+        const item = doc.data();
+        const isPlus = ['입금', '이자', '세이프박스 출금'].includes(item.type);
+        const li = document.createElement('li');
+        li.className = 'history-item';
+        li.innerHTML = `
+            <div class="history-left">
+                <span class="memo">${item.memo}</span>
+                <span class="date">${item.date} · ${item.type}</span>
+            </div>
+            <div class="history-right ${isPlus ? 'plus' : 'minus'}">
+                ${isPlus ? '+' : '-'}${formatMoney(item.amount)}
+            </div>`;
+        list.appendChild(li);
+    });
+}
+
+// ── 내역 추가 ──
+async function addHistory(type, amount, memo) {
+    await db.collection('accounts').doc(currentAccount)
+        .collection('history')
+        .add({
+            type, amount,
+            memo: memo || type,
+            date: today(),
+            ts: firebase.firestore.FieldValue.serverTimestamp()
+        });
+}
+
+// ── 입금 / 출금 ──
+async function handleTransaction(type) {
+    const amount = parseInt(document.getElementById('amount-input').value);
+    const memo = document.getElementById('memo-input').value || (type === 'deposit' ? '입금' : '출금');
+
+    if (!amount || amount <= 0) { showToast('올바른 금액을 입력해주세요.', 'error'); return; }
+
+    const ref = db.collection('accounts').doc(currentAccount);
+    const snap = await ref.get();
+    const data = snap.data();
+
+    if (type === 'deposit') {
+        await ref.update({ balance: data.balance + amount });
+        await addHistory('입금', amount, memo);
+        showToast(`+${formatMoney(amount)} 입금됐어요! 🎉`, 'success');
+    } else {
+        if (data.balance < amount) { showToast('잔액이 부족해요!', 'error'); return; }
+        await ref.update({ balance: data.balance - amount });
+        await addHistory('출금', amount, memo);
+        showToast(`-${formatMoney(amount)} 출금됐어요.`);
+    }
+
+    await loadAndRender();
+    await renderHistory();
+    document.getElementById('amount-input').value = '';
+    document.getElementById('memo-input').value = '';
+}
+
+// ── 세이프박스 ──
+async function handleSafebox(direction) {
+    const amount = parseInt(document.getElementById('amount-input').value);
+    if (!amount || amount <= 0) { showToast('올바른 금액을 입력해주세요.', 'error'); return; }
+
+    const ref = db.collection('accounts').doc(currentAccount);
+    const snap = await ref.get();
+    const data = snap.data();
+
+    if (direction === 'in') {
+        if (data.balance < amount) { showToast('통장 잔액이 부족해요!', 'error'); return; }
+        await ref.update({ balance: data.balance - amount, safebox: data.safebox + amount });
+        await addHistory('세이프박스 입금', amount, '세이프박스 보관');
+        showToast(`🔒 세이프박스에 ${formatMoney(amount)} 보관했어요!`, 'success');
+    } else {
+        if (data.safebox < amount) { showToast('세이프박스 잔액이 부족해요!', 'error'); return; }
+        await ref.update({ safebox: data.safebox - amount, balance: data.balance + amount });
+        await addHistory('세이프박스 출금', amount, '세이프박스 꺼냄');
+        showToast(`🔓 세이프박스에서 ${formatMoney(amount)} 꺼냈어요.`);
+    }
+
+    await loadAndRender();
+    await renderHistory();
+    document.getElementById('amount-input').value = '';
+}
+
+// ── 이자 지급 ──
+async function payInterest() {
+    const ref = db.collection('accounts').doc(currentAccount);
+    const snap = await ref.get();
+    const data = snap.data();
+
+    if (data.safebox <= 0) { showToast('세이프박스 잔액이 없어요.', 'error'); return; }
+
+    const monthlyInterest = Math.floor(data.safebox * 0.02 / 12);
+    await ref.update({ balance: data.balance + monthlyInterest });
+    await addHistory('이자', monthlyInterest, '세이프박스 이자 (연 2%)');
+
+    await loadAndRender();
+    await renderHistory();
+    showToast(`🎁 이자 ${formatMoney(monthlyInterest)} 지급됐어요!`, 'success');
+}
+
+// ── 시작 ──
+loadAndRender();
+</script>
+
+</body>
+</html>
