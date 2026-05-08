@@ -11,17 +11,17 @@
             --blue-dark: #5AABDF;
             --pink-card: #FAD0DC;
             --pink-dark: #F07BAA;
-            --yellow: #FFE000;
-            --yellow-dark: #F5C800;
-            --bg: #1A1A2E;
-            --panel-bg: #16213E;
-            --surface: #0F3460;
-            --text-light: #E0E0E0;
-            --text-muted: #9090A0;
-            --green: #4CAF50;
-            --red: #F44336;
+            --yellow: #F5A800;
+            --yellow-dark: #E09500;
+            --bg: #F0F4FF;
+            --panel-bg: #ffffff;
+            --surface: #E8EEF8;
+            --text-light: #333344;
+            --text-muted: #8890A8;
+            --green: #2E9E50;
+            --red: #E53935;
             --white: #ffffff;
-            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --shadow: 0 4px 20px rgba(100,120,200,0.13);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,8 +30,8 @@
             font-family: 'Nanum Gothic', sans-serif;
             background: var(--bg);
             background-image:
-                radial-gradient(ellipse at 20% 20%, rgba(90,171,223,0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(240,123,170,0.12) 0%, transparent 50%);
+                radial-gradient(ellipse at 15% 15%, rgba(160,200,255,0.35) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 80%, rgba(255,180,210,0.25) 0%, transparent 50%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -46,14 +46,9 @@
         .app-header h1 {
             font-family: 'Black Han Sans', sans-serif;
             font-size: 26px;
-            color: var(--yellow);
+            color: #3A5BD9;
             letter-spacing: 2px;
-            text-shadow: 0 2px 12px rgba(255,224,0,0.3);
-        }
-        .app-header p {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 4px;
+            text-shadow: 0 2px 12px rgba(58,91,217,0.15);
         }
 
         .app-container {
@@ -158,13 +153,13 @@
             padding: 22px;
             margin-bottom: 16px;
             display: none;
-            border: 1px solid rgba(255,255,255,0.07);
+            border: 1px solid rgba(58,91,217,0.1);
             box-shadow: var(--shadow);
         }
         .panel-title {
             font-family: 'Black Han Sans', sans-serif;
             font-size: 18px;
-            color: var(--yellow);
+            color: #3A5BD9;
             margin-bottom: 18px;
             display: flex;
             align-items: center;
@@ -183,16 +178,16 @@
         .input-group input {
             width: 100%;
             padding: 10px 14px;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid #D0D8EE;
             border-radius: 10px;
-            background: rgba(255,255,255,0.06);
-            color: var(--white);
+            background: #F7F9FF;
+            color: #222;
             font-size: 14px;
             font-family: 'Nanum Gothic', sans-serif;
             transition: border-color 0.2s;
         }
         .input-group input::placeholder { color: var(--text-muted); }
-        .input-group input:focus { outline: none; border-color: var(--yellow); }
+        .input-group input:focus { outline: none; border-color: #3A5BD9; }
 
         .action-grid {
             display: grid;
@@ -210,15 +205,15 @@
             font-family: 'Nanum Gothic', sans-serif;
             transition: filter 0.15s, transform 0.1s;
         }
-        .action-btn:hover { filter: brightness(1.1); }
+        .action-btn:hover { filter: brightness(1.07); }
         .action-btn:active { transform: scale(0.97); }
-        .btn-deposit  { background: var(--yellow); color: #222; }
-        .btn-withdraw { background: #E8E8E8; color: #222; }
-        .btn-safe-in  { background: var(--surface); color: var(--blue-card); border: 1px solid var(--blue-dark); }
-        .btn-safe-out { background: var(--surface); color: var(--pink-dark); border: 1px solid var(--pink-dark); }
+        .btn-deposit  { background: #3A5BD9; color: #fff; }
+        .btn-withdraw { background: #E8EEF8; color: #333; }
+        .btn-safe-in  { background: #EEF4FF; color: #3A5BD9; border: 1.5px solid #B0C4F8; }
+        .btn-safe-out { background: #FFF0F5; color: var(--pink-dark); border: 1.5px solid #F8C0D8; }
         .btn-interest {
             grid-column: 1 / -1;
-            background: linear-gradient(90deg, #2e7d32, #4CAF50);
+            background: linear-gradient(90deg, #1B7A3A, #2E9E50);
             color: white;
             font-size: 13px;
         }
@@ -240,21 +235,21 @@
         }
         .history-list::-webkit-scrollbar { width: 4px; }
         .history-list::-webkit-scrollbar-track { background: transparent; }
-        .history-list::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 4px; }
+        .history-list::-webkit-scrollbar-thumb { background: #D0D8EE; border-radius: 4px; }
 
         .history-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 9px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid #EEF0F8;
             font-size: 13px;
         }
-        .history-left .memo { color: var(--text-light); font-weight: 700; display: block; }
+        .history-left .memo { color: #222; font-weight: 700; display: block; }
         .history-left .date { color: var(--text-muted); font-size: 11px; }
         .history-right { font-weight: 800; white-space: nowrap; margin-left: 10px; }
-        .history-right.plus { color: #64B5F6; }
-        .history-right.minus { color: #EF9A9A; }
+        .history-right.plus { color: #2563EB; }
+        .history-right.minus { color: #DC2626; }
 
         /* ── 로딩 ── */
         .loading-overlay {
@@ -267,8 +262,8 @@
         }
         .loading-spinner {
             width: 44px; height: 44px;
-            border: 4px solid rgba(255,224,0,0.2);
-            border-top-color: var(--yellow);
+            border: 4px solid rgba(58,91,217,0.15);
+            border-top-color: #3A5BD9;
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
             margin-bottom: 16px;
@@ -281,20 +276,21 @@
             position: fixed;
             bottom: 30px; left: 50%;
             transform: translateX(-50%) translateY(80px);
-            background: #2a2a4a;
-            color: white;
+            background: #fff;
+            color: #333;
             padding: 12px 24px;
             border-radius: 30px;
             font-size: 14px;
             font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid #D0D8EE;
+            box-shadow: 0 4px 20px rgba(100,120,200,0.18);
             transition: transform 0.3s cubic-bezier(.22,1,.36,1);
             z-index: 100;
             white-space: nowrap;
         }
         .toast.show { transform: translateX(-50%) translateY(0); }
-        .toast.success { border-color: var(--green); color: #a5d6a7; }
-        .toast.error { border-color: var(--red); color: #ef9a9a; }
+        .toast.success { border-color: #2E9E50; color: #1B6B35; }
+        .toast.error { border-color: #E53935; color: #B71C1C; }
     </style>
 </head>
 <body>
@@ -308,7 +304,6 @@
 
 <div class="app-header">
     <h1>🏦 우리 가족 은행</h1>
-    <p>경제 교육용 가상 통장</p>
 </div>
 
 <div class="app-container">
@@ -369,7 +364,6 @@
             <button class="action-btn btn-withdraw" onclick="handleTransaction('withdraw')">⬆ 출금</button>
             <button class="action-btn btn-safe-in"  onclick="handleSafebox('in')">🔒 세이프박스 넣기</button>
             <button class="action-btn btn-safe-out" onclick="handleSafebox('out')">🔓 세이프박스 빼기</button>
-            <button class="action-btn btn-interest"  onclick="payInterest()">🎁 이번 달 이자 받기 (연 2%)</button>
         </div>
 
         <div class="history-section">
@@ -563,25 +557,57 @@ async function handleSafebox(direction) {
     document.getElementById('amount-input').value = '';
 }
 
-// ── 이자 지급 ──
-async function payInterest() {
-    const ref = db.collection('accounts').doc(currentAccount);
-    const snap = await ref.get();
-    const data = snap.data();
+// ── 이자 자동 지급 (매월 1일 이후 첫 접속 시) ──
+async function autoPayInterest() {
+    const now = new Date();
+    const thisMonth = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
 
-    if (data.safebox <= 0) { showToast('세이프박스 잔액이 없어요.', 'error'); return; }
+    // settings 문서에서 마지막 이자 지급 월 확인
+    const settingsRef = db.collection('settings').doc('interest');
+    const settingsSnap = await settingsRef.get();
+    const lastPaidMonth = settingsSnap.exists ? settingsSnap.data().lastPaidMonth : null;
 
-    const monthlyInterest = Math.floor(data.safebox * 0.02 / 12);
-    await ref.update({ balance: data.balance + monthlyInterest });
-    await addHistory('이자', monthlyInterest, '세이프박스 이자 (연 2%)');
+    // 이미 이번 달 지급됐으면 스킵
+    if (lastPaidMonth === thisMonth) return;
 
-    await loadAndRender();
-    await renderHistory();
-    showToast(`🎁 이자 ${formatMoney(monthlyInterest)} 지급됐어요!`, 'success');
+    // 매월 1일 이후부터만 지급 (1일 ~ 말일 사이 첫 접속)
+    if (now.getDate() < 1) return; // 항상 false지만 명시적으로
+
+    let totalPaid = 0;
+    for (const id of ['sia', 'lia']) {
+        const ref = db.collection('accounts').doc(id);
+        const snap = await ref.get();
+        const data = snap.data();
+        if (data.safebox <= 0) continue;
+
+        const monthlyInterest = Math.floor(data.safebox * 0.02 / 12);
+        await ref.update({ balance: data.balance + monthlyInterest });
+
+        // 이자 내역 추가 (currentAccount 없이 직접 저장)
+        await db.collection('accounts').doc(id).collection('history').add({
+            type: '이자',
+            amount: monthlyInterest,
+            memo: `${thisMonth} 세이프박스 이자 (연 2%)`,
+            date: today(),
+            ts: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        totalPaid += monthlyInterest;
+    }
+
+    // 지급 월 기록
+    await settingsRef.set({ lastPaidMonth: thisMonth });
+
+    if (totalPaid > 0) {
+        showToast(`🎁 ${thisMonth} 이자가 자동 지급됐어요! (+${formatMoney(totalPaid)})`, 'success');
+    }
 }
 
 // ── 시작 ──
-loadAndRender();
+(async () => {
+    await loadAndRender();
+    await autoPayInterest();
+    await loadAndRender(); // 이자 지급 후 잔액 다시 반영
+})();
 </script>
 
 </body>
